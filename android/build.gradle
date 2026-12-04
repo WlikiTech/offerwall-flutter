@@ -1,0 +1,77 @@
+group = "com.rewardrail.offerwall.flutter"
+version = "0.1.0"
+
+buildscript {
+    ext.kotlin_version = "2.1.0"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.7.3")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()   // the native SDK, com.rewardrail:offerwall
+    }
+}
+
+// Development only: take com.rewardrail:offerwall from a local Maven repository instead of Maven Central.
+// Set the Gradle property `rewardrail.localMavenRepo` to the folder that
+//   cd sdk/android && ./gradlew :offerwall:publishReleasePublicationToLocalRepository
+// writes (sdk/android/offerwall/build/repo), in the app's android/gradle.properties, in ~/.gradle/gradle.properties,
+// or with -Prewardrail.localMavenRepo=... A relative path is resolved from the app's android/ folder.
+// The repository is added to every project of the build (the app resolves the dependency too) and is the only one
+// asked for com.rewardrail artifacts.
+def localSdkRepo = rootProject.findProperty("rewardrail.localMavenRepo")
+if (localSdkRepo) {
+    def localSdkRepoUri = rootProject.file(localSdkRepo).toURI()
+    rootProject.allprojects {
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        name = "rewardrailLocal"
+                        url = localSdkRepoUri
+                    }
+                }
+                filter { includeGroup("com.rewardrail") }
+            }
+        }
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace = "com.rewardrail.offerwall.flutter"
+
+    compileSdk = 35
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_11
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        minSdk = 23   // the Rewardrail Android SDK's minimum
+    }
+}
+
+dependencies {
+    implementation("com.rewardrail:offerwall:0.1.0")
+}

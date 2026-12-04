@@ -1,0 +1,20 @@
+name: rewardrail_offerwall_example
+description: "Shows how to open the Rewardrail offerwall from a Flutter app."
+publish_to: 'none'
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  rewardrail_offerwall:
+    path: ../
+  # Only for the demo's local signing. A real app signs on its server.
+  crypto: ^3.0.6
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

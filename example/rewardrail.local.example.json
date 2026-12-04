@@ -1,0 +1,5 @@
+{
+  "RR_ENDPOINT": "http://10.0.2.2:8200",
+  "RR_PLACEMENT_KEY": "pk_...",
+  "RR_SECRET": "the app secret from the panel (demo only)"
+}

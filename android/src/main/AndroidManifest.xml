@@ -1,0 +1,2 @@
+<!-- No permissions of its own: the Rewardrail SDK (com.rewardrail:offerwall) adds INTERNET and ACCESS_NETWORK_STATE. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

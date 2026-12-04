@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The INTERNET permission is required for development (hot reload, breakpoints). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds only: plain http to a local Rewardrail server (php artisan serve). A real app needs none of this. -->
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>
