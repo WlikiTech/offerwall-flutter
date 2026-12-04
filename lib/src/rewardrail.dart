@@ -22,7 +22,7 @@ class Rewardrail {
   Rewardrail._();
 
   /// The plugin's version.
-  static const String version = '0.1.1';
+  static const String version = '0.1.2';
 
   @visibleForTesting
   static const MethodChannel channel = MethodChannel('com.rewardrail/offerwall');

@@ -16,7 +16,7 @@ dependencies:
   rewardrail_offerwall:
     git:
       url: https://github.com/WlikiTech/offerwall-flutter.git
-      ref: 0.1.1
+      ref: 0.1.2
 ```
 
 **Android.** In `android/app/build.gradle(.kts)` set `minSdk = 23` (or higher). The plugin brings the native SDK from

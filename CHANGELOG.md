@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Android: native SDK `com.rewardrail:offerwall:0.1.1`, which checks the device with Google Play Integrity under
+  Rewardrail's Google Cloud project. No change to the API.
+
 ## 0.1.1
 
 - Install from git (`url: https://github.com/WlikiTech/offerwall-flutter.git`, `ref: 0.1.1`).
