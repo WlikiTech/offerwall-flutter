@@ -8,14 +8,19 @@ Full documentation: https://offer.trackopia.in/docs
 
 ## 1. Add it
 
+The plugin is not on pub.dev; take it from its git repository:
+
 ```yaml
-# pubspec.yaml (or the git source Rewardrail gives you)
+# pubspec.yaml
 dependencies:
-  rewardrail_offerwall: ^0.1.0
+  rewardrail_offerwall:
+    git:
+      url: https://github.com/WlikiTech/offerwall-flutter.git
+      ref: 0.1.1
 ```
 
-**Android.** In `android/app/build.gradle(.kts)` set `minSdk = 23` (or higher). The native SDK comes from Maven
-Central, which Flutter projects already list in their repositories.
+**Android.** In `android/app/build.gradle(.kts)` set `minSdk = 23` (or higher). The plugin brings the native SDK from
+Rewardrail's Maven repository (`https://offer.trackopia.in/maven`); nothing to add.
 
 **iOS.** The native SDK is not on CocoaPods trunk, so tell CocoaPods where it is. In `ios/Podfile`:
 
@@ -159,7 +164,8 @@ flutter analyze
 flutter test                                    # Dart API and channel tests (mocked platform)
 ```
 
-The example uses the native SDKs from this repository instead of Maven Central and the public iOS repository:
+The example uses the native SDKs from this repository instead of Rewardrail's Maven repository and the public iOS
+repository:
 
 - **Android:** `example/android/gradle.properties` sets
   `rewardrail.localMavenRepo=../../../android/offerwall/build/repo`. Publish the Android SDK there first:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Install from git (`url: https://github.com/WlikiTech/offerwall-flutter.git`, `ref: 0.1.1`).
+- Android: the native SDK `com.rewardrail:offerwall:0.1.0` comes from Rewardrail's Maven repository
+  (`https://offer.trackopia.in/maven`), added by the plugin. No change to the API.
+
 ## 0.1.0
 
 First release.

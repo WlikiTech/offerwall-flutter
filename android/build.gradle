@@ -1,5 +1,5 @@
 group = "com.rewardrail.offerwall.flutter"
-version = "0.1.0"
+version = "0.1.1"
 
 buildscript {
     ext.kotlin_version = "2.1.0"
@@ -17,11 +17,11 @@ buildscript {
 allprojects {
     repositories {
         google()
-        mavenCentral()   // the native SDK, com.rewardrail:offerwall
+        mavenCentral()
     }
 }
 
-// Development only: take com.rewardrail:offerwall from a local Maven repository instead of Maven Central.
+// Development only: take com.rewardrail:offerwall from a local Maven repository instead of Rewardrail's.
 // Set the Gradle property `rewardrail.localMavenRepo` to the folder that
 //   cd sdk/android && ./gradlew :offerwall:publishReleasePublicationToLocalRepository
 // writes (sdk/android/offerwall/build/repo), in the app's android/gradle.properties, in ~/.gradle/gradle.properties,
@@ -38,6 +38,21 @@ if (localSdkRepo) {
                     maven {
                         name = "rewardrailLocal"
                         url = localSdkRepoUri
+                    }
+                }
+                filter { includeGroup("com.rewardrail") }
+            }
+        }
+    }
+} else {
+    // the native SDK, com.rewardrail:offerwall, from Rewardrail's own Maven repository (asked only for com.rewardrail)
+    rootProject.allprojects {
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        name = "rewardrail"
+                        url = "https://offer.trackopia.in/maven"
                     }
                 }
                 filter { includeGroup("com.rewardrail") }
