@@ -127,6 +127,17 @@ void main() {
       expect(events, ['showed', 'offer 42', 'closed']);
     });
 
+    test('sends a placement, a language and subs only when given', () async {
+      await Rewardrail.showOfferwall();
+      expect((calls.last.arguments as Map).keys, ['id']);
+
+      await Rewardrail.showOfferwall(placement: 'games', language: 'hi', subs: {1: 'home_banner', 3: 'x'});
+      final args = calls.last.arguments as Map;
+      expect(args['placement'], 'games');
+      expect(args['language'], 'hi');
+      expect(args['subs'], {'sub1': 'home_banner', 'sub3': 'x'});
+    });
+
     test('maps Android and iOS failure codes', () async {
       final cases = <String, RewardrailErrorCode>{
         'NOT_INITIALIZED': RewardrailErrorCode.notInitialized,

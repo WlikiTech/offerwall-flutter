@@ -16,7 +16,7 @@ dependencies:
   rewardrail_offerwall:
     git:
       url: https://github.com/WlikiTech/offerwall-flutter.git
-      ref: 0.1.2
+      ref: 0.2.0
 ```
 
 **Android.** In `android/app/build.gradle(.kts)` set `minSdk = 23` (or higher). The plugin brings the native SDK from
@@ -29,7 +29,7 @@ platform :ios, '14.0'
 
 target 'Runner' do
   use_frameworks!
-  pod 'RewardrailOfferwall', :git => 'https://github.com/WlikiTech/offerwall-ios.git', :tag => '0.1.0'
+  pod 'RewardrailOfferwall', :git => 'https://github.com/WlikiTech/offerwall-ios.git', :tag => '0.2.0'
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   # ...
 end
@@ -110,6 +110,23 @@ is open at a time; a new `showOfferwall` replaces the previous callbacks. `error
 | `unknown` | A code this plugin version does not know. |
 
 `error.message` says why, in words you can log.
+
+### A placement's own wall, a language, your own values
+
+Each placement can have a wall of its own (Apps & pages › your app › Wall builder). Say which one to open, and
+optionally the language and up to five values of your own that come back in the reward callback as `{sub1}`…`{sub5}`.
+A placement without a wall of its own shows your default wall.
+
+```dart
+await Rewardrail.showOfferwall(
+  placement: 'games',              // letters, numbers, - and _ (up to 40)
+  language: 'hi',                  // en, hi, mr, bn, ta, te, es, pt_BR, fr, de, id, tr; else your app's setting, else the phone's
+  subs: {1: 'home_banner'},        // sub1…sub5, up to 100 characters each
+  onClosed: refreshCoinsFromServer,
+);
+```
+
+A value the server would refuse comes back in `onFailed` with `RewardrailErrorCode.invalidConfig`.
 
 ## 4. Rewards
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- `showOfferwall(placement:, language:, subs:)`: open a placement's own wall (designed in the Wall builder), in a
+  chosen language, with up to five values of your own for the reward callback (`{sub1}`…`{sub5}`). All optional; a
+  value the server would refuse comes back in `onFailed` with `invalidConfig`.
+- Native SDKs: Android `com.rewardrail:offerwall:0.2.0`, iOS `RewardrailOfferwall` 0.2.0.
+- The loading screen follows the wall: after a placement's wall has opened once on a phone, the next loading screen
+  shows that wall's background and a spinner in its brand colour. A loader colour set in your code still wins.
+
 ## 0.1.2
 
 - Android: native SDK `com.rewardrail:offerwall:0.1.1`, which checks the device with Google Play Integrity under

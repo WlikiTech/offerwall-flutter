@@ -107,10 +107,26 @@ class Rewardrail {
   /// * [onFailed]: the offerwall could not open; [RewardrailError.message]
   ///   says why.
   ///
+  /// Which wall, optionally:
+  ///
+  /// * [placement]: the wall you designed for this placement in the Wall
+  ///   builder (letters, numbers, - and _, up to 40), e.g. `'games'`. A
+  ///   placement without a wall of its own shows the app's default wall.
+  /// * [language]: a wall language code such as `'hi'` or `'pt_BR'`; else the
+  ///   language set for the app, else the phone's.
+  /// * [subs]: your own values by number (1–5, up to 100 characters each),
+  ///   back in the reward callback as `{sub1}`…`{sub5}`.
+  ///
+  /// A value the server would refuse comes back in [onFailed] with
+  /// [RewardrailErrorCode.invalidConfig].
+  ///
   /// Problems come back in [onFailed], never as exceptions. Rewards are not
   /// reported here: they go to your server. Only one offerwall is open at a
   /// time; a new call replaces the callbacks of the previous one.
   static Future<void> showOfferwall({
+    String? placement,
+    String? language,
+    Map<int, String>? subs,
     VoidCallback? onShowed,
     void Function(String offerId)? onOfferStarted,
     VoidCallback? onClosed,
@@ -120,7 +136,12 @@ class Rewardrail {
     final id = ++_lastWallId;
     _wall = _WallCallbacks(id, onShowed, onOfferStarted, onClosed, onFailed);
     try {
-      await channel.invokeMethod<void>('showOfferwall', <String, Object?>{'id': id});
+      await channel.invokeMethod<void>('showOfferwall', <String, Object?>{
+        'id': id,
+        if (placement != null) 'placement': placement,
+        if (language != null) 'language': language,
+        if (subs != null && subs.isNotEmpty) 'subs': subs.map((n, v) => MapEntry('sub$n', v)),
+      });
     } on PlatformException catch (e) {
       _finish(id, (w) => w.onFailed?.call(RewardrailError.fromNative(e.code, e.message)));
     } on MissingPluginException {

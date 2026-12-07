@@ -107,8 +107,20 @@ public class RewardrailOfferwallPlugin: NSObject, FlutterPlugin {
       delegate.send("failed", ["code": "noPresenter", "message": "There is no view controller to open the offerwall from."])
       return
     }
+    let options: OfferwallOptions
+    do {
+      var subs: [Int: String] = [:]
+      for (k, v) in (args["subs"] as? [String: String]) ?? [:] { subs[Int(k.dropFirst(3)) ?? 0] = v }
+      options = try OfferwallOptions(placement: args["placement"] as? String, language: args["language"] as? String, subs: subs)
+    } catch let e as RewardrailError {
+      delegate.send("failed", ["code": e.code.rawValue, "message": e.message])
+      return
+    } catch {
+      delegate.send("failed", ["code": "invalidConfig", "message": error.localizedDescription])
+      return
+    }
     wallDelegate = delegate
-    Rewardrail.showOfferwall(from: presenter, delegate: delegate)
+    Rewardrail.showOfferwall(from: presenter, options: options, delegate: delegate)
   }
 
   private static func flutterError(_ error: Error, fallback: String) -> FlutterError {

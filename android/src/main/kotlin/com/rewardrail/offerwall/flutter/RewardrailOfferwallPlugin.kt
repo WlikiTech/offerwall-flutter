@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import com.rewardrail.offerwall.OfferwallConfig
 import com.rewardrail.offerwall.OfferwallListener
+import com.rewardrail.offerwall.OfferwallOptions
 import com.rewardrail.offerwall.Rewardrail
 import com.rewardrail.offerwall.RewardrailError
 import com.rewardrail.offerwall.UserLink
@@ -98,7 +99,15 @@ class RewardrailOfferwallPlugin : FlutterPlugin, MethodCallHandler, ActivityAwar
             send(id, "failed", "code" to "NO_PRESENTER", "message" to "There is no Flutter activity to open the offerwall from.")
             return
         }
-        Rewardrail.showOfferwall(host, object : OfferwallListener {
+        val options = try {
+            OfferwallOptions.Builder().placement(call.argument<String>("placement")).language(call.argument<String>("language")).apply {
+                call.argument<Map<String, String>>("subs")?.forEach { (k, v) -> sub(k.removePrefix("sub").toIntOrNull() ?: 0, v) }
+            }.build()
+        } catch (e: IllegalArgumentException) {
+            send(id, "failed", "code" to INVALID_CONFIG, "message" to e.message.orEmpty().removePrefix("Rewardrail: "))
+            return
+        }
+        Rewardrail.showOfferwall(host, options, object : OfferwallListener {
             override fun onOfferwallShowed() = send(id, "showed")
             override fun onOfferStarted(offerId: String) = send(id, "offerStarted", "offerId" to offerId)
             override fun onOfferwallClosed() = send(id, "closed")

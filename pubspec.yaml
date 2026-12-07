@@ -2,7 +2,7 @@ name: rewardrail_offerwall
 description: >-
   Rewardrail offerwall for Flutter apps on Android and iOS. Opens the offerwall,
   reports its events to the app, and leaves rewards to your server.
-version: 0.1.2
+version: 0.2.0
 homepage: https://offer.trackopia.in/docs
 documentation: https://offer.trackopia.in/docs
 # Proprietary: remove this line only when the package is published to pub.dev.
